@@ -1,15 +1,15 @@
 // Coursework PRs are open submissions. Link both the PR and the exact code snapshot used for evidence.
 const contributions = [
-  { id:'R42-T041', topic:'Hand gesture images · CNN', title:'Validate the data contract', summary:'Added record and dataset validation for IDs, 4×4 pixel arrays and binary labels, with explicit errors for malformed records.', sha:'639576dd5a24e65f901bbaf7105c4942283a380b', pr:51 },
-  { id:'R42-T042', topic:'Sign-language MNIST · CNN', title:'Prevent split leakage', summary:'Built a deterministic split manifest and a validator that rejects overlap between train, validation and test IDs.', sha:'d14218fe3dea7234e40cb2141f2efdf0083eb1a3', pr:52 },
-  { id:'R42-T043', topic:'Oxford-IIIT pets · transfer learning', title:'Compare a minimal baseline', summary:'Implemented a majority-class baseline fitted on training records, then evaluated accuracy and macro F1 on held-out data.', sha:'c924f1468d5688096a14bc44d3babd05f180028e', pr:53 },
-  { id:'R42-T044', topic:'SVHN house numbers · CNN', title:'Verify evaluation metrics', summary:'Implemented precision, recall, F1 and accuracy, including explicit behavior when a denominator is zero.', sha:'fde06a32eb759e74085e1e5795cedd5526d23af8', pr:54 },
-  { id:'R42-T045', topic:'Garbage classification · transfer learning', title:'Make preprocessing explicit', summary:'Normalized pixel values from 0–255 to 0–1 and added the channel dimension, with checks for invalid ranges and shapes.', sha:'d87cc64edc2f6322aeda6f3b504c23ac7351eec0', pr:55 },
-  { id:'R42-T046', topic:'Weather images · CNN', title:'Add a bounded CPU smoke run', summary:'Built a fixed-seed tiny linear classifier run capped at 20 updates, with checks for reproducibility and finite loss.', sha:'2ccef02a7f1a8aa687601fd54b1ba829b7ce141d', pr:56 },
-  { id:'R42-T047', topic:'Yoga pose images · CNN', title:'Record reproducible configuration', summary:'Created a serializable configuration for seed, schema version, feature order and split IDs, with strict validation.', sha:'0163fd5dad03da12331ec7608c3691adcda29f61', pr:57 },
-  { id:'R42-T048', topic:'Data augmentation · small image set', title:'Explain an error case', summary:'Generated structured error reports connecting record IDs, expected and predicted values, and reason categories.', sha:'58f92e340dad993495878ef996bc1438847288c4', pr:58 },
-  { id:'R42-T049', topic:'MobileNet vs ResNet · CIFAR-10', title:'Test an input perturbation', summary:'Checked that record order does not change ID-aligned predictions and that malformed inputs are rejected.', sha:'93f4e035006a8a3207e21b3e43d1e17d92e969a9', pr:59 },
-  { id:'R42-T050', topic:'MNIST · MLP from scratch in NumPy', title:'Define a saved-pipeline interface', summary:'Added JSON save/load and inference schema checks, avoiding untrusted pickle loading and rejecting incompatible inputs.', sha:'e65ec86323078d8aff7efa2413dbf1190c11a448', pr:60 }
+  { id:'R42-T041', topic:'Hand gesture images · CNN', title:'Validate the data contract', summary:'I added a schema validator for record IDs, 4×4 pixels and binary labels, with clear errors for invalid data.', sha:'639576dd5a24e65f901bbaf7105c4942283a380b', pr:51 },
+  { id:'R42-T042', topic:'Sign-language MNIST · CNN', title:'Prevent split leakage', summary:'I created deterministic dataset splits and checks that prevent train, validation and test leakage.', sha:'d14218fe3dea7234e40cb2141f2efdf0083eb1a3', pr:52 },
+  { id:'R42-T043', topic:'Oxford-IIIT pets · transfer learning', title:'Compare a minimal baseline', summary:'I built a training-only majority-class baseline and evaluated its accuracy and macro F1.', sha:'c924f1468d5688096a14bc44d3babd05f180028e', pr:53 },
+  { id:'R42-T044', topic:'SVHN house numbers · CNN', title:'Verify evaluation metrics', summary:'I implemented precision, recall, F1 and accuracy with explicit zero-denominator handling.', sha:'fde06a32eb759e74085e1e5795cedd5526d23af8', pr:54 },
+  { id:'R42-T045', topic:'Garbage classification · transfer learning', title:'Make preprocessing explicit', summary:'I added pixel normalization to 0–1, channel formatting, and validation for shape and range.', sha:'d87cc64edc2f6322aeda6f3b504c23ac7351eec0', pr:55 },
+  { id:'R42-T046', topic:'Weather images · CNN', title:'Add a bounded CPU smoke run', summary:'I built a fixed-seed CPU smoke run capped at 20 updates and checked for finite loss.', sha:'2ccef02a7f1a8aa687601fd54b1ba829b7ce141d', pr:56 },
+  { id:'R42-T047', topic:'Yoga pose images · CNN', title:'Record reproducible configuration', summary:'I added a validated, serializable experiment config for the seed, schema, feature order and split IDs.', sha:'0163fd5dad03da12331ec7608c3691adcda29f61', pr:57 },
+  { id:'R42-T048', topic:'Data augmentation · small image set', title:'Explain an error case', summary:'I built an error report linking record IDs to expected and predicted values and reason categories.', sha:'58f92e340dad993495878ef996bc1438847288c4', pr:58 },
+  { id:'R42-T049', topic:'MobileNet vs ResNet · CIFAR-10', title:'Test an input perturbation', summary:'I tested record-order invariance and added rejection checks for malformed inputs.', sha:'93f4e035006a8a3207e21b3e43d1e17d92e969a9', pr:59 },
+  { id:'R42-T050', topic:'MNIST · MLP from scratch in NumPy', title:'Define a saved-pipeline interface', summary:'I added safe JSON model save/load and schema-validated inference without pickle.', sha:'e65ec86323078d8aff7efa2413dbf1190c11a448', pr:60 }
 ];
 const courseRepo = 'yojith551/DL-Simplified';
 const codeUrl = item => `https://github.com/${courseRepo}/blob/${item.sha}/course-labs/${item.id.toLowerCase()}/pipeline.py`;
@@ -24,7 +24,7 @@ const skills = [
   { title:'ML fundamentals', summary:'A minimal majority baseline and a bounded tiny classifier exercise.', evidence:'R42-T043 · R42-T046' },
   { title:'Reproducible workflows', summary:'Configuration, error reporting and safe JSON model persistence.', evidence:'R42-T047 · R42-T048 · R42-T050' }
 ];
-const contactEmail = 'yojith551@gmail.com';
+const contactEmail = 'yojith55@gmail.com';
 
 const projectGrid = document.querySelector('#project-grid');
 projectGrid.innerHTML = projects.map(project => {

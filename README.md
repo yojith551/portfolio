@@ -19,5 +19,5 @@ npm run build
 
 - Edit coursework entries and their links in `script.js` (`contributions`).
 - Edit the two coursework summaries and skill categories in `script.js` (`projects` and `skills`).
-- Change contact email in `script.js` (`contactEmail`).
+- Change contact details in `index.html` and contact email in `script.js` (`contactEmail`).
 - Change learning progress in `index.html` at each card's `--progress` value.

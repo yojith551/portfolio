@@ -1,6 +1,6 @@
-# Yojith Thati — Personal Portfolio
+# Yojith Thati — Portfolio
 
-A warm, cricket-inspired personal portfolio built with HTML, CSS and JavaScript.
+A responsive portfolio built with HTML, CSS, JavaScript and Vite. It combines personal background and education with coursework evidence from ten S&AI pull requests.
 
 ## Run locally
 
@@ -15,8 +15,9 @@ npm run dev
 npm run build
 ```
 
-## Editing content
+## Edit the portfolio
 
-- Update project cards in the `projects` array in `script.js`.
-- Update learning progress values in `styles.css` (`--progress`).
-- Update `contactEmail` in `script.js` to change the contact destination.
+- Edit coursework entries and their links in `script.js` (`contributions`).
+- Edit the two coursework summaries and skill categories in `script.js` (`projects` and `skills`).
+- Change contact email in `script.js` (`contactEmail`).
+- Change learning progress in `index.html` at each card's `--progress` value.
